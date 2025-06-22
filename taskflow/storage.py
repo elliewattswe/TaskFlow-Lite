@@ -27,6 +27,8 @@ def list_tasks() -> List[Task]:
         if not line.strip():
             continue
         obj = json.loads(line)
+        # Normalize potential older records missing fields
+        obj.setdefault("tags", [])
         out.append(Task(**obj))
     return out
 
@@ -55,4 +57,3 @@ def mark_done(task_id: int) -> Optional[Task]:
         return None
     _write_lines(json.dumps(t.__dict__) for t in tasks)
     return target
-
