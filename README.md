@@ -12,6 +12,12 @@ $ taskflow list --open
 $ taskflow done 3
 ```
 
+Install for local development
+
+```
+$ python -m taskflow.cli list --open
+```
+
 ## Structure
 
 - `taskflow/__init__.py` – version and shared constants
@@ -19,10 +25,10 @@ $ taskflow done 3
 - `taskflow/model.py` – task dataclass and helpers
 - `taskflow/cli.py` – CLI wiring with argparse
 - `scripts/` – misc maintenance helpers
+- `tests/` – a couple of smoke tests
 
 ## Notes
 
 - No external deps.
 - Data file lives under `~/.taskflow/tasks.jsonl` by default.
 - Tests are lightweight and illustrative; not exhaustive.
-
